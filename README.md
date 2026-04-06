@@ -1,11 +1,11 @@
 # Task Management System API (Coding Test)
 
-REST API sederhana untuk sistem manajemen tugas (todo) yang dibangun dengan standar industri menggunakan Node.js, Express, dan PostgreSQL.
+REST API sederhana untuk sistem manajemen tugas (todo) yang dibangun dengan standar industri menggunakan Node.js, Express dan PostgreSQL.
 
 ## 🕒 Waktu Pengerjaan
-- **Waktu Mulai:** 18:15:00 (Senin, 6 April 2026)
+- **Waktu Mulai:** 17:00:00 (Senin, 6 April 2026)
 - **Waktu Selesai:** 18:50:00 (Senin, 6 April 2026)
-- **Total Durasi:** Sekitar kurang lebih 35 Menit.
+- **Total Durasi:** Sekitar kurang lebih 110 Menit.
 
 ## 🚀 Cara Menjalankan Project
 
