@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import { taskService } from '../services/task.service';
-import { createTaskSchema, updateTaskSchema } from '../validators/task.validator';
+import { createTaskSchema, updateTaskSchema } from '../validators/task.schema';
 
 export class TaskController {
   async getAllTasks(req: Request, res: Response) {
@@ -30,7 +30,6 @@ export class TaskController {
   async updateTask(req: Request, res: Response) {
     const { id } = req.params as { id: string };
     
-    // Check if task exists before updating
     const existingTask = await taskService.getTaskById(id);
     if (!existingTask) {
       return res.status(404).json({ success: false, message: 'Task not found' });

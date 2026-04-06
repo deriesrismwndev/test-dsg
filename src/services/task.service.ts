@@ -1,5 +1,5 @@
 import prisma from '../lib/prisma';
-import { CreateTaskDTO, UpdateTaskDTO } from '../validators/task.validator';
+import { CreateTaskDTO, UpdateTaskDTO } from '../validators/task.schema';
 
 export class TaskService {
   async getAllTasks(status?: string) {

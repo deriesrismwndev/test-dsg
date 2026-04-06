@@ -2,13 +2,13 @@ import { Request, Response, NextFunction } from 'express';
 import { ZodError } from 'zod';
 
 export const errorHandler = (
-  err: Error,
+  err: any,
   req: Request,
   res: Response,
   next: NextFunction
 ) => {
   if (process.env.NODE_ENV !== 'test') {
-    console.error(err);
+    console.error('Error:', err.message || err);
   }
 
   if (err instanceof ZodError) {
@@ -22,34 +22,22 @@ export const errorHandler = (
     });
   }
 
-  // Check for Prisma errors (e.g. record not found on delete/update)
-  if (err.name === 'PrismaClientKnownRequestError' || (err as any).code) {
-    const code = (err as any).code;
-
+  // Handle Prisma stuff
+  const code = err.code || (err as any).code;
+  if (code) {
     if (code === 'P2025') {
-      return res.status(404).json({
-        success: false,
-        message: 'Resource not found',
-      });
+      return res.status(404).json({ success: false, message: 'Resource not found' });
     }
-
     if (code === 'P2003') {
-      return res.status(400).json({
-        success: false,
-        message: 'Foreign key constraint failed (e.g. invalid category ID)',
-      });
+      return res.status(400).json({ success: false, message: 'Relation error (invalid ID)' });
     }
-
     if (code === 'P2002') {
-      return res.status(400).json({
-        success: false,
-        message: 'Unique constraint failed',
-      });
+      return res.status(400).json({ success: false, message: 'Data already exists' });
     }
   }
 
   res.status(500).json({
     success: false,
-    message: 'Internal Server Error',
+    message: 'Something went wrong',
   });
 };
