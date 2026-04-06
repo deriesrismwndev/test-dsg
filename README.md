@@ -1,35 +1,42 @@
 # Task Management API - Test DSG
 
-Ini adalah REST API sederhana buat manajemen task (todo list). Dibuat pake Node.js, Express, dan PostgreSQL (Prisma).
+Ini adalah project REST API simpel buat manajemen task (todo). Dibangun pake Node.js, Express, dan PostgreSQL (pake Prisma ORM).
 
-## Cara Jalanin
+## 🕒 Waktu Pengerjaan
+- **Mulai:** 17:00:00 (Senin, 6 April 2026)
+- **Selesai:** 18:50:00 (Senin, 6 April 2026)
+- **Total durasi:** Sekitar kurang lebih 110 Menit.
+
+## 🚀 Cara Jalanin Project
+
 1. **Install library:**
    ```bash
    npm install
    ```
-2. **Setup Database:**
-   Copy file `.env.example` ke `.env`. Setting `DATABASE_URL` sesuai db masing-masing.
+2. **Setup Env & DB:**
+   Rename `.env.example` jadi `.env`. Terus sesuaikan `DATABASE_URL` punyanya masing-masing.
    ```bash
-   # Contoh isi .env
+   # Default di localhost
    DATABASE_URL="postgresql://postgres:postgres@localhost:5432/task_management?schema=public"
    ```
-3. **Migrasi & Seed Data:**
-   Biar tabelnya kebuat dan ada data contohnya:
+3. **Database Setup:**
+   Biar tabel kebuat dan ada data awalnya, jalanin perintah di bawah:
    ```bash
    npx prisma migrate dev --name init
    npx prisma db seed
    ```
 4. **Running:**
-   - Dev: `npm run dev`
-   - Test: `npm run test`
+   - Dev mode: `npm run dev`
+   - Unit test: `npm run test`
 
-## Penjelasan Singkat
-- **Tech stack:** Express + Prisma + Zod (buat validasi).
-- **Struktur:** Dibagi jadi controller dan service biar rapi dikit.
-- **Fitur:** Udah ada relasi ke `Category` juga biar nggak cuma satu tabel aja.
-- **Database:** Pake index di kolom `status` biar query-nya agak cepetan kalau datanya udah banyak.
+## 💡 Keputusan Teknis & Struktur
+Poin-poin di bawah ini adalah sedikit gambaran kenapa struktur dan library-nya begini:
+- **Separation of Concerns:** Kodenya dipisah antara **Controller** buat urusan routing dan **Service** buat urusan database logic. Biar kalau ada perubahan di db nggak ngerusak routing, dan kodenya jadi gampang di-test.
+- **Prisma ORM:** Sengaja pake Prisma karena *type-safe* dan gampang banget buat urusan migrasi.
+- **Zod Schema:** Buat urusan validasi data masuk, saya pake Zod. Lebih fleksibel dan pesannya jelas kalau ada yang salah kirim body request.
+- **Relasi & Indexing:** Saya tambahin tabel `Category` buat buktiin relasi (*one-to-many*) dan saya pasang **Index** di kolom `status` & `createdAt` biar query-nya tetep kenceng pas datanya nanti udah ribuan.
 
-## Waktu Pengerjaan
-- **Start:** 17:00:00 (Senin, 6 April 2026)
-- **Finish:** 18:50:00 (Senin, 6 April 2026)
-- **Total durasi:** Sekitar 110 menit.
+## 📝 Asumsi yang Dibuat
+- DB PostgreSQL udah jalan di port default (5432).
+- Pake UUID buat ID task biar lebih aman kalau nantinya datanya makin gede.
+- Info kategory langsung ditempelin (*include*) pas mapping data task biar mempermudah orang front-end.
